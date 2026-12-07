@@ -25,7 +25,7 @@ pipeline {
             }
         }
 
-        tage('Run TestNG Tests') {
+        stage('Run TestNG Tests') {
             steps {
                 echo 'Executing automation tests'
                 dir('SetUp') {
@@ -33,13 +33,12 @@ pipeline {
                 }
             }
         }
-        }
     }
 
     post {
         always {
-           junit allowEmptyResults: true,
-                 testResults: 'SetUp/target/surefire-reports/*.xml'
+            junit allowEmptyResults: true,
+                  testResults: 'SetUp/target/surefire-reports/*.xml'
 
             echo 'Jenkins execution completed'
         }
