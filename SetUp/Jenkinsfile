@@ -19,22 +19,27 @@ pipeline {
         stage('Build') {
             steps {
                 echo 'Building Maven project'
-                bat 'mvn clean compile'
+                dir('SetUp') {
+                    bat 'mvn clean compile'
+                }
             }
         }
 
-        stage('Run TestNG Tests') {
+        tage('Run TestNG Tests') {
             steps {
                 echo 'Executing automation tests'
-                bat 'mvn test'
+                dir('SetUp') {
+                    bat 'mvn test'
+                }
             }
+        }
         }
     }
 
     post {
         always {
-            junit allowEmptyResults: true,
-                  testResults: 'target/surefire-reports/*.xml'
+           junit allowEmptyResults: true,
+                 testResults: 'SetUp/target/surefire-reports/*.xml'
 
             echo 'Jenkins execution completed'
         }
